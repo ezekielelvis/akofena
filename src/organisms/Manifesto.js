@@ -8,7 +8,9 @@ import { manifesto } from '../data/content.js'
 // moment the screen goes black. The plain words fade in a wave and the keywords themselves zoom into a big centred stack;
 // the button waits below it.
 export const Manifesto = () => `
-  <section id="manifesto" class="pad-x relative z-10 -mt-[75vh] flex min-h-screen items-center justify-center overflow-hidden bg-paper py-80 text-ink">
-    <p data-manifesto class="t-subheading relative z-10 max-w-[min(1180px,88vw)] text-left font-light normal-case md:uppercase [text-wrap:pretty] md:!text-[clamp(28px,2.8vw,46px)] md:!leading-[1.1] [&_.kw]:font-normal [&_.kw]:text-[var(--page)]">${KeywordWords(manifesto)}</p>
-    <div data-kw-cta class="absolute inset-x-0 top-[82%] z-10 flex items-center justify-center gap-4"><span class="text-ink">${OutlineButton({ label: 'Explore the technology', href: '/technology' })}</span>${Dot()}</div>
+  <section id="manifesto" class="pad-x relative z-10 -mt-[75vh] flex min-h-svh items-center justify-center overflow-hidden bg-paper py-80 text-ink">
+    <div data-legend3d data-model="${import.meta.env.BASE_URL}akofena/models/oseitutu.glb" data-face="right" data-anim="intro" class="legend3d hidden lg:block left-[1vw]" aria-hidden="true"><canvas></canvas></div>
+    <div data-legend3d data-model="${import.meta.env.BASE_URL}akofena/models/amina.glb" data-face="left" data-anim="intro" class="legend3d hidden lg:block right-[1vw]" aria-hidden="true"><canvas></canvas></div>
+    <p data-manifesto class="t-subheading relative z-10 max-w-[min(1180px,88vw)] lg:max-w-[min(920px,54vw)] text-left font-light normal-case md:uppercase [text-wrap:pretty] md:!text-[clamp(28px,2.8vw,46px)] md:!leading-[1.1] [&_.kw]:font-normal [&_.kw]:text-[var(--page)]">${KeywordWords(manifesto)}</p>
+    <div data-kw-cta class="absolute inset-x-0 top-[82%] z-10 flex items-center justify-center gap-4"><span class="text-ink">${OutlineButton({ label: 'See how it plays', href: '/game' })}</span>${Dot()}</div>
   </section>`

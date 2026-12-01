@@ -16,7 +16,7 @@ const hide = () => { const c = q('#curtain'); c.style.visibility = 'hidden'; c.s
 export function intro(onLift, theme) {
   return new Promise((resolve) => {
     paint(theme)
-    setTitle('Compator')
+    setTitle('AKOFENA')
     gsap.set('[data-ct]', { yPercent: 140 })
     gsap.set('#curtain-panel', { yPercent: 0 })
     gsap.timeline({ onComplete: () => { hide(); resolve() } })

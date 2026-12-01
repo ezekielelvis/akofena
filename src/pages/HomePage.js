@@ -13,6 +13,6 @@ import { Closing } from '../organisms/Closing.js'
 
 // Page: organisms composed in order. Everything after the hero sits above it (z-10) so panels rise over it.
 export const HomePage = {
-  path: '/', theme: routeTheme.home, title: 'Compator Cloud | Efficient cloud computing', curtain: 'Home',
-  render: () => `${Hero()}<div class="relative z-10">${WeAre()}${Manifesto()}<div aria-hidden="true" class="bg-paper" style="height:130vh"></div>${PartnerFan()}${Marquee()}${Gateway()}${Closing()}</div>`,
+  path: '/', theme: routeTheme.home, title: 'AKOFENA: Blades of the Ancestors | Free African Legends Fighting Game', curtain: 'Blades of the Ancestors',
+  render: () => `${Hero()}<div class="relative z-10">${WeAre()}${Manifesto()}<div aria-hidden="true" class="h-[24svh] bg-paper lg:h-[130vh]"></div>${PartnerFan()}${Marquee()}${Gateway()}${Closing()}</div>`,
 }

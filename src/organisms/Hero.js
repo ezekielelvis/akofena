@@ -1,20 +1,11 @@
-import { Dot } from '../atoms/Dot.js'
-import { Label } from '../atoms/Label.js'
-
-const down = '<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg>'
-
-// Organism: Hero. Centred headline with small serif connectives; neutral figures that travel and spin as you scroll
-// (data-move = "x vw, y vh, rotation"), one accent block, and a ball that hops. Sticky and static: the "WE aRE" sheet
-// rises over it, and its top edge already peeks at the fold on load, like SVZ.
+// Organism: Hero. The game's gameplay video with just the AKOFENA wordmark, bottom left. Sticky and static: the "WE aRE"
+// sheet rises over it, and its top edge already peeks at the fold on load.
 export const Hero = () => `
-  <section id="top" class="pad-x relative z-0 flex min-h-[calc(100vh-16px)] flex-col items-center justify-center overflow-hidden bg-paper text-center [@media(min-width:1024px)_and_(min-height:780px)]:sticky [@media(min-width:1024px)_and_(min-height:780px)]:top-0">
-    <canvas data-belt class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
-    <div class="relative">
-      <div data-hero-in>${Label('Compator Cloud · compact hyperscale compute', { cls: 'text-muted' })}</div>
-      <h1 data-invert class="t-hero mt-6" aria-label="Delivering efficient cloud for the communities that need it">
-        <span class="block overflow-hidden pb-[0.1em]"><span data-hero-line class="block"><em>delivering</em> efficient cloud <em>for the</em></span></span>
-        <span class="block overflow-hidden pb-[0.1em]"><span data-hero-line class="block">communities that need it</span></span>
-      </h1>
-    </div>
-    <a href="#weare" data-hero-in class="cta t-label absolute bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap"><span data-bob class="mr-2">${Dot()}</span><span>Enter our world</span>${down}</a>
+  <section id="top" class="pad-x relative z-0 flex min-h-[calc(100svh-16px)] flex-col items-start justify-end overflow-hidden bg-paper pb-[8vh] [@media(min-width:1024px)_and_(min-height:780px)]:sticky [@media(min-width:1024px)_and_(min-height:780px)]:top-0">
+    <video class="pointer-events-none absolute inset-0 size-full object-cover" src="${import.meta.env.BASE_URL}akofena/video/hero.mp4" poster="${import.meta.env.BASE_URL}akofena/media/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,8,0.85),rgba(8,8,8,0.15)_55%,rgba(8,8,8,0.55))]" aria-hidden="true"></div>
+    <h1 class="relative">
+      <img data-hero-in src="${import.meta.env.BASE_URL}akofena/media/akofena-logo.png" alt="AKOFENA: Blades of the Ancestors" width="880" height="198" class="w-[clamp(240px,32vw,520px)] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]" />
+    </h1>
+    <a data-hero-in href="https://akofena.reluspatial.com/" class="btn-gold relative mt-6">Play now</a>
   </section>`

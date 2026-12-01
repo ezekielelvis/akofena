@@ -4,6 +4,8 @@ import { TechnologyPage } from '../pages/TechnologyPage.js'
 import { AiAdvisoryPage } from '../pages/AiAdvisoryPage.js'
 import { CompanyPage } from '../pages/CompanyPage.js'
 import { ContactPage } from '../pages/ContactPage.js'
+import { LegendsPage, legendPages } from '../pages/legendPages.js'
+import { GamePage } from '../pages/GamePage.js'
 import { mountPage } from '../animations/scenes.js'
 import { intro, leave, reveal } from '../animations/transition.js'
 import { scrollToTarget } from '../animations/smooth.js'
@@ -14,7 +16,7 @@ import { motionOn } from '../animations/motion.js'
 // and history entries are written with it put back.
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const appPath = (p) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) : p) || '/'
-const routes = [HomePage, TechnologyPage, AiAdvisoryPage, CompanyPage, ContactPage]
+const routes = [HomePage, GamePage, LegendsPage, ...legendPages, TechnologyPage, AiAdvisoryPage, CompanyPage, ContactPage]
 const match = (path) => routes.find((r) => r.path === (path.replace(/\/+$/, '') || '/')) ?? HomePage
 const pageEl = () => document.getElementById('page')
 

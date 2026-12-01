@@ -133,6 +133,12 @@
   .fan-figure { align-self: flex-end; }
   .fan-brand { display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; font-size: clamp(18px, 1.8vw, 30px); letter-spacing: -0.03em; color: var(--color-ink); white-space: nowrap; }
   .fan-logo { width: clamp(64px, 6.4vw, 112px); height: clamp(64px, 6.4vw, 112px); object-fit: contain; }
+  .fan-brand:has(.fan-portrait) { flex: 1; min-height: 0; margin-block: 12px; }
+  .fan-portrait { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; filter: saturate(0.95); }
+  .legend3d { position: absolute; top: 50%; translate: 0 -50%; z-index: 0; width: clamp(170px, 26vw, 460px); height: min(88vh, 100%); pointer-events: none; opacity: 0; transition: opacity 0.8s ease; }
+  .legend3d.is-ready { opacity: 1; }
+  .legend3d canvas { display: block; width: 100%; height: 100%; }
+  .fan-caption b { font-weight: 700; }
   .fan-logo--text { display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.3); border-radius: 9999px; font-size: 0.55em; }
   /* Glass: translucent fill, heavy backdrop blur, a bright hairline and an inner top highlight (like svz.io's plates). */
   .glass { background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.08));
@@ -179,4 +185,89 @@
   --font-kmr-waldenburg: 'Kmr Waldenburg', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-editorialnew: 'Editorialnew', 'Instrument Serif', Georgia, serif;
   --font-dirtyline-36-daysoftype-2022: 'Editorialnew', 'Instrument Serif', Georgia, serif; /* the accent "a" uses the same serif: two typefaces in all */
+}
+
+
+/* Legend pages (/legends and /legends/<id>) */
+@layer components {
+  .fan-card[href] { pointer-events: auto; cursor: pointer; display: flex; }
+  .fan-card[href]:hover { border-color: rgba(255,255,255,0.32); }
+
+
+  /* Index: wide cards, the text inside, a soft shadow rising from the bottom edge */
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+  .lcard { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; border: 1px solid var(--color-line); background: var(--color-panel); isolation: isolate; transition: transform 0.35s var(--ease-out), border-color 0.3s, box-shadow 0.35s; }
+  .lcard:hover { transform: translateY(-4px); border-color: var(--page); box-shadow: 0 18px 40px -22px rgba(0,0,0,0.9); }
+  .lcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); z-index: -2; }
+  .lcard:hover img { transform: scale(1.05); }
+  .lcard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.5) 26%, rgba(8,8,8,0) 55%); pointer-events: none; }
+  .lcard-body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 20px 22px; }
+  .lcard-name { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; line-height: 1.05; }
+  .lcard-epithet { font-family: var(--font-editorialnew); font-style: italic; font-size: 17px; color: rgba(243,239,239,0.82); }
+
+  /* Index intro text */
+  .prose-legend p { font-size: 18px; line-height: 1.7; color: rgba(243,239,239,0.82); text-wrap: pretty; }
+  .prose-legend p + p { margin-top: 1em; }
+  .prose-legend b { font-weight: 600; color: var(--color-linen); }
+  .prose-legend .note { font-size: 14px; color: var(--color-muted); }
+
+  /* One legend's page: a full-width read. Hairlines and type do the work; no boxes. */
+  .read-progress { position: fixed; inset: 0 0 auto 0; z-index: 45; height: 2px; background: var(--page); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+  .story { padding-block: clamp(24px, 4vw, 56px) clamp(64px, 9vw, 128px); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 22px clamp(20px, 3vw, 48px); padding-block: 28px; }
+  .facts dt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+  .facts dd { margin-top: 6px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
+
+  .ssec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 112px); padding-block: clamp(40px, 6vw, 96px) clamp(8px, 1vw, 16px); }
+  .ssec h2 { align-self: start; position: sticky; top: 110px; font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+  .sbody { max-width: 64ch; padding-bottom: clamp(24px, 4vw, 56px); }
+  .sbody p { font-size: clamp(17px, 1.25vw, 20px); line-height: 1.7; color: rgba(243,239,239,0.84); text-wrap: pretty; hanging-punctuation: first; }
+  .sbody p + p { margin-top: 1.15em; }
+  .sbody .fineprint { margin-top: 2em; font-size: 14px; line-height: 1.55; color: var(--color-muted); }
+
+  .plain { list-style: none; display: grid; }
+  .plain li { padding-block: 10px; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; color: rgba(243,239,239,0.84); text-wrap: pretty; }
+  .plain.books li { font-family: var(--font-editorialnew); font-style: italic; font-size: clamp(18px, 1.4vw, 21px); }
+  .dates { list-style: none; font-variant-numeric: tabular-nums; }
+  .dates li { display: grid; grid-template-columns: minmax(110px, 0.34fr) 1fr; gap: 20px; padding-block: 10px; }
+  .dates b { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--page); }
+  .dates span { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; color: rgba(243,239,239,0.84); text-wrap: pretty; }
+
+
+  .pager { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: clamp(48px, 7vw, 112px); }
+  @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr 1fr; } }
+  .pager a { display: grid; gap: 4px; padding: 28px 0; transition: transform 200ms var(--ease-out), color 200ms ease; }
+  .pager .t-caption { color: var(--color-muted); }
+  .pager b { font-size: clamp(22px, 2.4vw, 34px); font-weight: 700; letter-spacing: -0.05em; text-transform: uppercase; line-height: 1; }
+  .pager-mid { text-align: center; }
+  .pager-r { text-align: right; }
+  .pager a:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) { .pager a:hover { color: var(--page); } }
+
+  @media (max-width: 860px) {
+    .ssec { grid-template-columns: 1fr; gap: 16px; }
+    .ssec h2 { position: static; }
+  }
+
+
+  /* The game page */
+  .sbody:has(.gshot) { max-width: 72ch; }
+  .gshot { margin-bottom: 24px; }
+  .gshot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  .gfigs { display: grid; gap: 28px 20px; margin-top: 28px; }
+  .gfigs.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 0; }
+  .gfigs.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .gfigs.gs { margin-top: 28px; }
+  .gfigs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  .gfigs figcaption { display: grid; gap: 4px; padding-top: 12px; }
+  .gfigs figcaption b { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+  .gfigs figcaption span { font-size: 15px; line-height: 1.55; color: var(--color-muted); text-wrap: pretty; }
+  .link-inline { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line-strong); transition: text-decoration-color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { .link-inline:hover { text-decoration-color: var(--page); } }
+  .gcta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  /* Gold button in the style of the AKOFENA wordmark: gold gradient face, deep-red extruded edge. */
+  .btn-gold { display: inline-block; padding: 14px 40px 13px; border-radius: 6px; background: linear-gradient(180deg, #ffe98a 0%, #fbc82a 48%, #e68a00 100%); color: #3b0c0c; font-size: clamp(18px, 1.6vw, 22px); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; box-shadow: 0 5px 0 #8c1c1c, 0 14px 28px -6px rgba(0,0,0,0.6); text-shadow: 0 1px 0 rgba(255,255,255,0.45); transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), filter 160ms ease; }
+  .btn-gold:active { transform: translateY(4px) scale(0.98); box-shadow: 0 1px 0 #8c1c1c, 0 6px 14px -6px rgba(0,0,0,0.6); }
+  @media (hover: hover) and (pointer: fine) { .btn-gold:hover { filter: brightness(1.08); } }
 }

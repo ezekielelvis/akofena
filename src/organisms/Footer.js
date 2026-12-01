@@ -10,7 +10,7 @@ export const Footer = () => `
       <div class="grid gap-80 lg:grid-cols-[1fr_2.2fr]">
         <div>
           ${Logo({ cls: 'h-9' })}
-          <p class="t-lead mt-6 max-w-[320px] text-muted">Compact hyperscale compute. Secure, sustainable and affordable cloud for the world.</p>
+          <p class="t-lead mt-6 max-w-[320px] text-muted">AKOFENA: Blades of the Ancestors. Fight as the legends of Africa. Free in your browser, made by Relu Spatial.</p>
         </div>
         <nav class="grid grid-cols-2 gap-x-24 gap-y-48 md:grid-cols-4" aria-label="Footer">
           ${navGroups.map((g) => `
@@ -21,11 +21,11 @@ export const Footer = () => `
         </nav>
       </div>
       <div class="mt-112 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        ${Label(`© ${new Date().getFullYear()} Compator Cloud · compact hyperscale compute`, { cls: 'text-muted' })}
+        ${Label(`© ${new Date().getFullYear()} AKOFENA · Blades of the Ancestors`, { cls: 'text-muted' })}
         <div class="flex items-center gap-48"><a href="#top" class="link t-label w-fit"><span>Back to top</span><svg class="arrow" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></div>
       </div>
     </div>
     <div class="relative overflow-hidden" style="height:10.2vw" aria-hidden="true">
-      <p data-footer-word class="pointer-events-none select-none whitespace-nowrap text-center font-bold uppercase text-wash-deep" style="font-size:17vw;line-height:0.82;letter-spacing:-0.055em">Compator</p>
+      <p data-footer-word class="pointer-events-none select-none whitespace-nowrap text-center font-bold uppercase text-wash-deep" style="font-size:17vw;line-height:0.82;letter-spacing:-0.055em">Akofena</p>
     </div>
   </footer>`

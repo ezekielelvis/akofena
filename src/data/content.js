@@ -1,20 +1,20 @@
 // All copy is adapted from the existing compator.com site.
 // Four column groups, mirrored in the header and footer (per DESIGN.md "Top Navigation").
+export const PLAY_URL = 'https://akofena.reluspatial.com/'
 export const navGroups = [
-  { title: 'Company', items: [{ label: 'Purpose', href: '/company#purpose' }, { label: 'Team', href: '/company#team' }, { label: 'Policies', href: '/company#policies' }] },
-  { title: 'Technology', items: [{ label: 'The problem', href: '/technology#problem' }, { label: 'The solution', href: '/technology#solution' }, { label: 'Micro-data centres', href: '/technology' }] },
-  { title: 'Partners', items: [{ label: 'PwC', href: '/technology#partners' }, { label: 'xqizit', href: '/technology#partners' }, { label: 'Teledata ICT', href: '/technology#partners' }] },
-  { title: 'AI Advisory', items: [{ label: 'Capabilities', href: '/ai-advisory' }, { label: 'Opportunity Sprint', href: '/ai-advisory#sprint' }, { label: 'Contact', href: '/contact' }] },
+  { title: 'Play', items: [{ label: 'Play now', href: PLAY_URL }] },
+  { title: 'The game', items: [{ label: 'How it plays', href: '/game' }, { label: 'Tournaments', href: '/game#tournaments' }] },
+  { title: 'Legends', items: [{ label: 'All 19 legends', href: '/legends' }] },
 ]
 
 // Manifesto copy for the pinned scroll scene. [[double brackets]] mark keywords that fly into the list.
-export const manifesto = 'We are a compact cloud company where technology meets purpose. We believe compute should reach every community, not only those beside a giant data centre. [[Secure]] by design, with data stored in-country and out of reach of foreign law. [[Sustainable]] because it needs no external cooling and sips power. [[Affordable]] because resources are shared and nothing is wasted. [[Sovereign]] and outside the US Cloud Act, so your data stays yours. [[Local]] with micro-data centres in schools, clinics and hospitals. [[Resilient]] even when the internet drops away. [[Shared]] so no capacity sits idle, and every watt does real work.'
+export const manifesto = 'We are AKOFENA, a fighting game where the legends of Africa step into the arena. Nineteen fighters, each with their own weapons, home ground and Legend Art. [[Free]] to play, with nothing to download. [[Legendary]] queens, kings, hunters, priests and the spider who owns every story. [[Rooted]] in real places, from Kumasi in 1900 to the road to Zazzau. [[Online]] with friends by link or code. [[Local]] for two players on one screen. [[Mobile]] with touch controls built for phones. [[Competitive]] in tournaments where the champion wins a locked legend.'
 
 export const gateways = [
-  { title: 'Technology', text: 'Micro-data centres and the platform behind them', href: '/technology', color: 'var(--color-leaf)' },
-  { title: 'AI Advisory', text: 'Measurable value within 90 days', href: '/ai-advisory', color: 'var(--color-orange)' },
-  { title: 'Company', text: 'Purpose, team and policies', href: '/company', color: 'var(--color-navy)' },
-  { title: 'Contact', text: 'Time or treasure, speak up', href: '/contact', color: 'var(--color-berry)' },
+  { title: 'The game', text: 'What it is and how it plays', href: '/game', color: 'var(--color-orange)' },
+  { title: 'The legends', text: 'Nineteen stories, read at length', href: '/legends', color: 'var(--color-leaf)' },
+  { title: 'Online play', text: 'Link, code, Quick Match, Ranked', href: '/game#online', color: 'var(--color-navy)' },
+  { title: 'Tournaments', text: 'Brackets, live viewing, locked legends', href: '/game#tournaments', color: 'var(--color-berry)' },
 ]
 
 export const problems = [
@@ -104,7 +104,7 @@ export const contactReasons = [
 
 // One signature colour per page (from the logo). `on` is the text colour that stays legible on it.
 export const routeTheme = {
-  home: { color: 'var(--color-magenta)', on: '#fff' },
+  home: { color: 'var(--color-orange)', on: 'var(--color-ink)' },
   technology: { color: 'var(--color-leaf)', on: '#fff' },
   ai: { color: 'var(--color-orange)', on: 'var(--color-ink)' },
   company: { color: 'var(--color-navy)', on: '#fff' },
