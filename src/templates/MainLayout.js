@@ -11,7 +11,7 @@ export const MainLayout = () => `
   ${Footer()}
   <div id="curtain" class="fixed inset-0 z-[80] overflow-hidden" style="pointer-events:all" aria-hidden="true">
     <div id="curtain-panel" class="absolute inset-0 flex flex-col items-center justify-center rounded-t-xl" style="background:var(--color-magenta);color:#fff">
-      <p class="t-caption mb-6">Compator Cloud</p>
+      <p class="t-caption mb-6">AKOFENA</p>
       <p id="curtain-title" class="t-display-xl px-6 text-center"></p>
       <span class="mt-10">${Dot('!bg-current')}</span>
     </div>

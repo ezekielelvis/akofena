@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motionOn, EASE } from './motion.js'
 import { mountBelt } from './belt.js'
+import { mountLegends } from './legends3d.js'
 
 gsap.registerPlugin(ScrollTrigger)
 if (import.meta.env.DEV) window.__st = ScrollTrigger // dev-only: lets us scrub scenes deterministically
@@ -13,9 +14,12 @@ export function mountPage(root) {
   const $ = (s) => [...root.querySelectorAll(s)]
   let entered = false
   let stopPhysics = null
+  let stopLegends = null
+  let stopGate = null
 
   const ctx = gsap.context(() => {
     initForm(root)
+    stopLegends = mountLegends(root)
     stopPhysics = mountBelt(root.querySelector('#top') ?? root, { animate: on })
     if (!on) return
 
@@ -97,7 +101,36 @@ export function mountPage(root) {
         .to(ball, { ...pt(0.12, 0.7), duration: 1 })
     }
 
-    // Home: "WE aRE". The frosted sheet rises over the hero while the three type pieces converge into place.
+    // Legend pages (long reads): a thin progress line tied to scroll, text that settles into place
+    // as each row arrives. Transform and opacity only, strong ease-out, short stagger; once per element (nothing replays on scroll-back).
+    const story = root.querySelector('[data-story]')
+    if (story) {
+      const bar = root.querySelector('[data-read-progress]')
+      if (bar) gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: story, start: 'top 80%', end: 'bottom bottom', scrub: 0.2 } })
+      gsap.from(root.querySelectorAll('[data-f]'), { opacity: 0, y: 10, duration: 0.5, ease: 'power3.out', stagger: 0.05,
+        scrollTrigger: { trigger: root.querySelector('[data-facts]'), start: 'top 92%', once: true } })
+      root.querySelectorAll('[data-story-sec]').forEach((sec) => {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: sec, start: 'top 84%', once: true } })
+        const items = sec.querySelectorAll('[data-s]')
+        if (items.length) tl.from(items, { opacity: 0, y: 14, duration: 0.55, stagger: 0.05 }, 0)
+      })
+    }
+
+    // The hero video stops decoding once the "WE aRE" sheet has covered it, and resumes on the way back up.
+    const heroVideo = root.querySelector('#top video')
+    if (heroVideo) {
+      let playing = true
+      const gate = () => {
+        const want = window.scrollY < innerHeight * 1.2
+        if (want === playing) return
+        playing = want
+        want ? heroVideo.play().catch(() => {}) : heroVideo.pause()
+      }
+      window.addEventListener('scroll', gate, { passive: true })
+      stopGate = () => window.removeEventListener('scroll', gate)
+    }
+
+    // Home: "WE aRE". The sheet rises over the hero while the three type pieces converge into place.
     const weare = root.querySelector('#weare')
     if (weare) {
       const mark = weare.querySelector('[data-weare]')
@@ -133,6 +166,7 @@ export function mountPage(root) {
         onUpdate: (self) => setDark(self.progress > 0.62) } })
       tl.to(zoomMark, { scale: () => geometry().scale, duration: 1, ease: 'power3.in' }, 0)
         .to(weare, { backgroundColor: '#080808', duration: 0.5, ease: 'power1.in' }, 0.45)
+        .to(weare.querySelector('[data-weare-bg]'), { opacity: 0, duration: 0.5, ease: 'power1.in' }, 0.45)
         .to({}, { duration: 0.12 })
     }
 
@@ -255,7 +289,7 @@ export function mountPage(root) {
           .to($('[data-hero-in]'), { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, '-=0.8')
       })
     },
-    destroy() { stopPhysics?.(); ctx.revert() },
+    destroy() { stopPhysics?.(); stopLegends?.(); stopGate?.(); ctx.revert() },
   }
 }
 

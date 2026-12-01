@@ -45,7 +45,7 @@ export function initChrome() {
       const first = tucked === null
       tucked = now
       const dur = motionOn() && !first ? 1 : 0 // no animation on first paint or with reduced motion: it just is the right state
-      gsap.to(logo, { clipPath: now ? 'inset(0 86% 0 0)' : 'inset(0 0% 0 0)', duration: 0.6 * dur, ease: 'power3.out', overwrite: true })
+      gsap.to(logo, { clipPath: now ? 'inset(0 80% 0 0)' : 'inset(0 0% 0 0)', duration: 0.6 * dur, ease: 'power3.out', overwrite: true })
       if (cols) {
         gsap.to(cols, { opacity: now ? 0 : 1, y: now ? -10 : 0, duration: 0.4 * dur, ease: 'power3.out', overwrite: true })
         cols.style.pointerEvents = now ? 'none' : ''
