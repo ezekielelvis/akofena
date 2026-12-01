@@ -5,7 +5,7 @@ export const Hero = () => `
     <video class="pointer-events-none absolute inset-0 size-full object-cover" src="${import.meta.env.BASE_URL}akofena/video/hero.mp4" poster="${import.meta.env.BASE_URL}akofena/media/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,8,0.85),rgba(8,8,8,0.15)_55%,rgba(8,8,8,0.55))]" aria-hidden="true"></div>
     <h1 class="relative">
-      <img data-hero-in src="${import.meta.env.BASE_URL}akofena/media/akofena-logo.png" alt="AKOFENA: Blades of the Ancestors" width="880" height="198" class="w-[clamp(240px,32vw,520px)] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]" />
+      <img data-hero-in src="${import.meta.env.BASE_URL}akofena/media/akofena-logo.png" alt="AKOFENA: Blades of the Ancestors" width="760" height="189" class="w-[clamp(240px,32vw,520px)] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]" />
     </h1>
     <a data-hero-in href="https://akofena.reluspatial.com/" class="btn-gold relative mt-6">Play now</a>
   </section>`
