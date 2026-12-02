@@ -30,7 +30,7 @@ export function initChrome() {
   // Footer wordmark: rises from below the crop line as the footer scrolls into view
   if (motionOn()) {
     gsap.fromTo('[data-footer-word]', { yPercent: 38 }, { yPercent: 0, ease: 'none',
-      scrollTrigger: { trigger: '#site-footer', start: 'top 85%', end: 'bottom bottom', scrub: true } })
+      scrollTrigger: { trigger: '#site-footer', refreshPriority: -1, /* measured after the page pins */ start: 'top 85%', end: 'bottom bottom', scrub: true } })
   }
 
   // Header (fixed): past 60px the wordmark clips down to the colour-wheel "C" and the nav columns tuck away, so the

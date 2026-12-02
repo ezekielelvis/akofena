@@ -3,7 +3,7 @@
 export const PLAY_URL = 'https://akofena.reluspatial.com/'
 export const navGroups = [
   { title: 'Play', items: [{ label: 'Play now', href: PLAY_URL }] },
-  { title: 'The game', items: [{ label: 'How it plays', href: '/game' }, { label: 'Tournaments', href: '/game#tournaments' }] },
+  { title: 'The game', items: [{ label: 'How it plays', href: '/game' }, { label: 'Tournaments', href: '/game#tournaments' }, { label: 'Home stages', href: '/stages' }] },
   { title: 'Legends', items: [{ label: 'All 19 legends', href: '/legends' }] },
 ]
 

@@ -1,6 +1,7 @@
 import { Logo } from '../atoms/Logo.js'
 import { Label } from '../atoms/Label.js'
-import { navGroups } from '../data/content.js'
+import { share } from './Arena.js'
+import { navGroups, PLAY_URL } from '../data/content.js'
 
 // Organism: Footer. Pale wash, quiet link columns, and an oversized, barely-there wordmark
 // cropped by the bottom edge (it rises into place on scroll, see animations/chrome.js).
@@ -20,7 +21,11 @@ export const Footer = () => `
             </div>`).join('')}
         </nav>
       </div>
-      <div class="mt-112 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div class="foot-links mt-80">
+        <p><span>Bring a friend</span>${share.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')}</p>
+        <p>${[['Terms', 'terms.html'], ['Privacy', 'privacy.html'], ['Credits', 'CREDITS.txt']].map(([n, p]) => `<a href="${PLAY_URL}${p}" target="_blank" rel="noopener">${n}</a>`).join('')}</p>
+      </div>
+      <div class="mt-48 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         ${Label(`© ${new Date().getFullYear()} AKOFENA · Blades of the Ancestors`, { cls: 'text-muted' })}
         <div class="flex items-center gap-48"><a href="#top" class="link t-label w-fit"><span>Back to top</span><svg class="arrow" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></div>
       </div>

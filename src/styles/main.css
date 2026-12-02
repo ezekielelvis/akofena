@@ -1,38 +1,22 @@
 @import "tailwindcss";
-@import "./theme.css";
-@import "./variables.css";
+@import "./tokens.css";
+
+/*
+ * Cascade rules (keep these and styles stay predictable):
+ *  1. Every rule lives in a layer. Order: theme < base < components < utilities < motion, so a utility class always wins.
+ *  2. No IDs inside :is() (it raises the specificity of every selector in the list).
+ *  3. An element GSAP is tweening must not also have a CSS transition running on it (see the motion layer).
+ */
+@layer theme, base, components, utilities, motion;
 
 /*
  * Design system: /prompt/DESIGN.md ("black gallery wall, blood-red punctuation").
  * Licensed faces are listed first so they take over if ever added; the
- * substitutes named in the spec (Inter, Playfair Display Italic) load otherwise.
+ * type is the game's own pair: Anton for display, Inter for everything else.
  */
-@theme {
-  /* Dark theme, matched to svz.io (near-black ground, bone text, charcoal plates). Brand colours are sampled from the Compator colour-wheel logo. */
-  --color-paper: #080808;
-  --color-panel: #131213;
-  --color-ink: #f3efef;
-  --color-muted: #a5a2a2;
-  --color-fig: #1d1c1d; /* neutral figures, like SVZ's dark-grey shapes */
-  --color-wash: #0d0d0d;
-  --color-wash-deep: #1a191a;
-  --color-line: #262525;
-  --color-line-strong: #454444;
-  /* Logo colours. Colour is used by meaning: each page owns ONE (--page), and it only appears on
-     interactive or emphasised things (dot, hover bar, featured cell, link/field states, curtain). */
-  --color-magenta: #dc1064;
-  --color-berry: #a01840;
-  --color-orange: #fc6824;
-  --color-gold: #b89018;
-  --color-leaf: #4c9c38;
-  --color-navy: #283c60;
-
-  --font-kmr-waldenburg: 'Kmr Waldenburg', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-editorialnew: 'Editorialnew', 'Instrument Serif', Georgia, serif;
-  --font-dirtyline-36-daysoftype-2022: 'Editorialnew', 'Instrument Serif', Georgia, serif; /* the accent "a" uses the same serif: two typefaces in all */
-}
 
 @layer base {
+  :root { --page: var(--color-magenta); --on-page: #fff; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
   html { background: var(--color-paper); }
   body {
     background: var(--color-paper); color: var(--color-ink);
@@ -177,15 +161,6 @@
 }
 
 
-/* variables.css re-declares the font stacks on :root after @theme, so restate the substitutes here. */
-:root {
-  --page: var(--color-magenta);
-  --on-page: #fff;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --font-kmr-waldenburg: 'Kmr Waldenburg', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-editorialnew: 'Editorialnew', 'Instrument Serif', Georgia, serif;
-  --font-dirtyline-36-daysoftype-2022: 'Editorialnew', 'Instrument Serif', Georgia, serif; /* the accent "a" uses the same serif: two typefaces in all */
-}
 
 
 /* Legend pages (/legends and /legends/<id>) */
@@ -271,3 +246,142 @@
   .btn-gold:active { transform: translateY(4px) scale(0.98); box-shadow: 0 1px 0 #8c1c1c, 0 6px 14px -6px rgba(0,0,0,0.6); }
   @media (hover: hover) and (pointer: fine) { .btn-gold:hover { filter: brightness(1.08); } }
 }
+
+@layer components {
+  /* Anton, the game's display face. It ships in one weight, so no synthetic bold, and it needs open tracking. */
+  :root { --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif; }
+  :is(.t-display-xl, .t-hero, .t-mega, .t-display, .t-heading-lg, .t-heading, .t-heading-sm, .ssec h2, .lcard-name, .pager b, [data-footer-word], [data-marq-row]),
+  #weare h2, #manifesto [data-kw] {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: 0.005em; font-synthesis: none;
+  }
+  :is(.t-display-xl, .t-display, .t-heading-lg) { line-height: 1.02; }
+
+  /* Legend Arts, stages, trailer, move lists */
+  .stage-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .stage-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+  .movelist { list-style: none; margin-top: 20px; }
+  .movelist li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-block: 12px; border-top: 1px solid var(--color-line); }
+  .movelist b { font-weight: 600; font-size: 17px; }
+  .movelist small { display: block; font-weight: 400; font-size: 12px; color: var(--color-muted); }
+  .movelist kbd { font: 500 16px/1.5 var(--font-kmr-waldenburg); letter-spacing: 0.04em; color: rgba(243,239,239,0.84); }
+  .movelist .is-art b, .movelist .is-art kbd { color: var(--page); }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; color: var(--color-muted); }
+  .foot-links p { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .foot-links a { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Hero pitch, trailer button and the stats row */
+  .hero-head { font-family: var(--font-display); font-size: clamp(30px, 4vw, 56px); line-height: 1.08; text-transform: uppercase; text-wrap: balance; }
+  .btn-ghost { padding: 14px 24px 13px; border: 1px solid rgba(243,239,239,0.55); border-radius: 6px; background: rgba(8,8,8,0.4); font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; cursor: pointer; transition: border-color 160ms ease, transform 160ms var(--ease-out); }
+  .btn-ghost:hover { border-color: var(--color-ink); }
+  .btn-ghost:active { transform: scale(0.97); }
+  .trailer-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--color-ink); }
+  .trailer-stage { position: relative; width: 100%; height: 100%; background: #000; }
+  .trailer-stage video { width: 100%; height: 100%; object-fit: contain; }
+  .trailer-stage form { position: absolute; top: 16px; right: 16px; }
+
+  /* The numbers screen: words rise from masks, figures lift and count, the small row follows. */
+  .numbers { position: relative; z-index: 10; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 48px); min-height: 100svh; padding-block: 96px 48px; overflow: hidden; background: #000; }
+  .mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: 0.06em; }
+  .mask > span { display: inline-block; }
+
+  .numbers.is-armed :is(.num-big b, .num-label) { opacity: 0; translate: 0 32px; }
+  .numbers.is-armed .mask > span { translate: 0 110%; }
+  .numbers.is-armed.is-in :is(.num-big b, .num-label) { opacity: 1; translate: 0 0; transition: opacity 700ms var(--ease-out) var(--d, 0ms), translate 900ms var(--ease-out) var(--d, 0ms); }
+  .numbers.is-armed.is-in .mask > span { translate: 0 0; transition: translate 900ms var(--ease-out) var(--d); }
+  .numbers { align-items: center; text-align: center; }
+  .numbers h2 .mask { display: block; padding-inline: 0.2em; }
+  .numbers h2 .mask > span { display: block; }
+  .num-big { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vh, 56px) clamp(16px, 5vw, 80px); width: 100%; max-width: 1100px; }
+  .num-big li { display: grid; justify-items: center; gap: 4px; }
+  .num-big b { font-size: clamp(56px, min(11vw, 17svh), 170px); }
+  .num-label { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 32px); text-transform: uppercase; }
+  .num-big b { font-family: var(--font-display); font-weight: 400; line-height: 1.05; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .num-big b span, .num-big b i { font-style: normal; color: var(--page); }
+  .num-big b i { font-size: 0.55em; vertical-align: 0.55em; margin-left: 0.04em; }
+
+  /* Legend Art carousel: one slide almost fills the width, an arrow on each side, dots underneath. */
+  .arts { position: relative; z-index: 10; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 100svh; padding-block: 56px 14px; background: var(--color-paper); text-align: center; }
+  .car-track { --w: calc(100% - clamp(24px, 4vw, 64px)); position: relative; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: calc(clamp(24px, 4vw, 64px) / 2); scrollbar-width: none; }
+  .car-track::-webkit-scrollbar { display: none; }
+  .car-slide { position: relative; flex: none; width: var(--w); scroll-snap-align: center; opacity: 0.35; scale: 0.94; transition: opacity 500ms var(--ease-out), scale 500ms var(--ease-out); }
+  .car-slide.on { opacity: 1; scale: 1; }
+  .car-slide video, .media-frame video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: var(--color-panel); }
+  .car-slide video { aspect-ratio: auto; height: calc(100svh - 170px); min-height: 360px; }
+  .car-slide span { display: block; position: absolute; inset: auto 0 0 0; padding: 64px 28px 22px; border-radius: 0 0 18px 18px; text-align: left; font-size: 15px; color: var(--color-ink); background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); }
+  .car-slide b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.15; text-transform: uppercase; color: var(--color-ink); }
+  .car-controls { display: flex; align-items: center; justify-content: center; gap: 24px; height: 10px; }
+  .car-controls button { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; width: 60px; height: 60px; border-radius: 9999px; border: 1px solid rgba(243,239,239,0.55); background: rgba(0,0,0,0.6); color: var(--color-ink); font-size: 24px; cursor: pointer; transition: border-color 160ms ease, scale 160ms var(--ease-out); }
+  .car-controls button:hover { border-color: var(--color-ink); }
+  .car-controls button:active { scale: 0.95; }
+  .car-controls button:first-child { left: clamp(20px, 3vw, 52px); }
+  .car-controls button:last-child { right: clamp(20px, 3vw, 52px); }
+  .car-dots { display: flex; gap: 8px; }
+  .car-dots i { width: 7px; height: 7px; border-radius: 9999px; background: var(--color-line-strong); transition: width 250ms var(--ease-out), background 250ms; }
+  .car-dots i.on { width: 24px; background: var(--page); }
+  @media (max-width: 700px) {
+    .car-slide video { height: 72svh; }
+    .car-controls button { width: 44px; height: 44px; font-size: 18px; }
+  }
+  .stage-card figcaption { display: grid; gap: 2px; padding-top: 12px; font-size: 14px; color: var(--color-muted); }
+  .stage-card b { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--color-ink); text-transform: uppercase; }
+
+  /* Home grounds: one place fills the screen; names along the bottom choose another. */
+  .places { position: relative; z-index: 10; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
+  .places::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0) 40%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.92)); }
+  .pl-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 900ms ease, visibility 0s 900ms; }
+  .pl-slide.on { opacity: 1; visibility: visible; transition: opacity 900ms ease; }
+  .pl-slide img { width: 100%; height: 100%; object-fit: cover; scale: 1.12; transition: scale 6s linear; }
+  .pl-slide.on img { scale: 1; }
+  .pl-slide figcaption { position: absolute; z-index: 2; inset: auto 0 130px 0; display: grid; gap: 6px; font-size: 15px; color: rgba(243,239,239,0.85); }
+  .pl-slide figcaption b { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 8vw, 132px); line-height: 1.05; text-transform: uppercase; color: var(--color-ink); }
+  .pl-slide figcaption > * { opacity: 0; translate: 0 24px; transition: opacity 500ms var(--ease-out), translate 700ms var(--ease-out); }
+  .pl-slide.on figcaption > * { opacity: 1; translate: 0 0; transition-delay: 250ms; }
+  .places h2 { position: absolute; z-index: 2; inset: 84px 24px auto; }
+  .places h2 > span { display: block; }
+  .pl-bar { position: absolute; z-index: 3; inset: auto 0 24px 0; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+  .pl-tabs { flex: 1 1 600px; display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+  .pl-tabs button { flex: 1 0 140px; display: grid; gap: 10px; text-align: left; font-size: 13px; cursor: pointer; color: rgba(243,239,239,0.55); }
+  .pl-tabs button.on { color: var(--color-ink); }
+  .pl-tabs i { position: relative; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(243,239,239,0.25); }
+  .pl-tabs button.on i::after { content: ''; position: absolute; inset: 0; background: var(--page); transform-origin: left; }
+  .places.is-auto .pl-tabs button.on i::after { animation: pl-fill 5s linear both; }
+  @keyframes pl-fill { from { transform: scaleX(0); } }
+  @media (max-width: 700px) { .pl-slide figcaption { bottom: 170px; } }
+  @media (prefers-reduced-motion: reduce) { .pl-slide img { scale: 1; transition: none; } }
+
+  /* /stages: each place gets a large picture and its story, sides alternating. */
+  .places-list { display: grid; gap: clamp(56px, 9vw, 128px); }
+  .place-row { display: grid; gap: 24px clamp(24px, 4vw, 64px); align-items: center; scroll-margin-top: 100px; }
+  .place-row img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
+  @media (min-width: 1000px) { .place-row { grid-template-columns: 1.6fr 1fr; } .place-row:nth-child(even) { grid-template-columns: 1fr 1.6fr; } .place-row:nth-child(even) img { order: 2; } }
+  .place-text { display: grid; gap: 12px; font-size: 17px; line-height: 1.6; color: rgba(243,239,239,0.84); }
+  .place-text h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4vw, 64px); line-height: 1.08; text-transform: uppercase; color: var(--color-ink); }
+  .place-no { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--page); }
+  .place-home { font-size: 14px; color: var(--color-muted); }
+  .place-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+}
+
+/* Motion: the GSAP hand-off and the page-to-page View Transition. */
+@layer motion {
+  /* GSAP owns these until it has finished revealing them; a CSS transition here would chase every frame and stutter. */
+  [data-reveal]:not(.is-revealed) { transition: none; }
+
+  /* The header and cursor sit outside the page change, so they stay put and sharp. */
+  #site-header { view-transition-name: site-header; }
+  #cursor:not(.hidden) { view-transition-name: cursor; }
+  ::view-transition-group(site-header), ::view-transition-group(cursor) { animation: none; z-index: 2; }
+  ::view-transition-old(site-header), ::view-transition-old(cursor) { display: none; }
+  ::view-transition-new(site-header), ::view-transition-new(cursor) { animation: none; }
+
+  /* Forward: the new page rises over the old one, which recedes. Back: the old page drops away to uncover the new one. */
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: 750ms; animation-timing-function: cubic-bezier(0.65, 0.01, 0.05, 0.99); animation-fill-mode: both; }
+  ::view-transition-old(root) { animation-name: page-recede; }
+  ::view-transition-new(root) { animation-name: page-rise; }
+  html[data-nav="back"]::view-transition-old(root) { z-index: 1; animation-name: page-drop; }
+  html[data-nav="back"]::view-transition-new(root) { animation-name: page-return; }
+  ::view-transition { background: #000; }
+}
+@keyframes page-rise { from { clip-path: inset(100% 0 0 0 round 24px); transform: translateY(6vh); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
+@keyframes page-recede { to { transform: translateY(-6vh) scale(0.95); opacity: 0.3; } }
+@keyframes page-drop { from { clip-path: inset(0 0 0 0 round 0); } to { clip-path: inset(100% 0 0 0 round 24px); transform: translateY(6vh); } }
+@keyframes page-return { from { transform: translateY(-6vh) scale(0.95); opacity: 0.3; } }

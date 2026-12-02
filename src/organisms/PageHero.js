@@ -1,5 +1,4 @@
 import { Label } from '../atoms/Label.js'
-import { Dot } from '../atoms/Dot.js'
 import { Shape } from '../atoms/Shape.js'
 
 const sticky = '[@media(min-width:1024px)_and_(min-height:780px)]:sticky [@media(min-width:1024px)_and_(min-height:780px)]:top-0'
@@ -11,7 +10,7 @@ export const PageHero = ({ label, title, text }) => `
     ${Shape('dwennimmen', { cls: 'right-[30vw] bottom-[10vh] w-[17vw] max-w-[260px]', color: 'var(--color-fig)', scroll: false, move: '-18,-8,22' })}
     <div>
       <div data-hero-in>${Label(label, { cls: 'text-muted' })}</div>
-      <h1 class="t-display-xl mt-6"><span class="block overflow-hidden pb-[0.06em]"><span data-hero-line class="block">${title}<span class="ml-[0.08em] inline-block align-baseline">${Dot('!size-[clamp(14px,2vw,24px)]')}</span></span></span></h1>
+      <h1 class="t-display-xl mt-6"><span class="block overflow-hidden pb-[0.06em]"><span data-hero-line class="block">${title}</span></span></h1>
       ${text ? `<p data-hero-in class="t-lead mt-32 max-w-[560px] text-muted">${text}</p>` : ''}
     </div>
   </section>`

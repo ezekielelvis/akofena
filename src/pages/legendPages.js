@@ -1,5 +1,7 @@
 import { routeTheme, PLAY_URL } from '../data/content.js'
 import { legends } from '../data/legends.js'
+import { moves, stages } from '../data/game.js'
+import { stageCard } from '../organisms/Arena.js'
 import { stories } from '../data/stories/index.js'
 import { PageHero, Rise } from '../organisms/PageHero.js'
 import { Label } from '../atoms/Label.js'
@@ -36,10 +38,10 @@ const LegendsIndex = () => `
     <div class="grid gap-48 lg:grid-cols-[1fr_1.2fr]">
       <div>
         ${Label('How to read these pages', { cls: 'text-muted' })}
-        <h2 class="t-heading mt-6 !normal-case">History is more than one kind of evidence.</h2>
+        <h2 class="t-heading mt-6 !normal-case">Not every story rests on the same evidence.</h2>
       </div>
       <div class="prose-legend">
-        <p>Every legend in AKOFENA is rooted in African history, tradition or folklore, but not every story rests on the same kind of evidence. A queen who led a war in 1900 left letters, newspaper reports and official records. A founding hero of a coastal people is known through oral tradition kept by drummers, priests and elders. A spider who bought every story from the Sky God is not a person at all.</p>
+        <p>Every legend in AKOFENA is rooted in African history, tradition or folklore. A queen who led a war in 1900 left letters, newspaper reports and official records. A founding hero of a coastal people is known through oral tradition kept by drummers, priests and elders. A spider who bought every story from the Sky God is not a person at all.</p>
         <p>Each page here says plainly which kind of story it is, and keeps <b>what the record shows</b> apart from <b>what tradition remembers</b>. Where historians disagree, or where we have found little firm writing, we say so rather than fill the gap.</p>
         <p class="note">These pages are an educational summary written for this site. Dates marked "c." are approximate, and spellings of African names vary between sources. Check what matters against the books listed at the foot of each page, and with the communities whose histories these are.</p>
       </div>
@@ -73,6 +75,20 @@ const row = (heading, body) => `
     <div class="sbody">${body}</div>
   </section>`
 
+// In the ring: the Legend Art, the home stage and the move list, from the game's own data.
+const ring = (l) => {
+  const m = moves[l.id], stage = stages.find((s) => s.home.includes(l.id))
+  const byName = new Map() // the same move can answer to several inputs
+  m.specials.forEach(([name, input]) => byName.set(name, [...(byName.get(name) ?? []), input]))
+  const clip = ['shango', 'amina', 'yennenga', 'ananse', 'tohazie', 'agorkoli'].includes(l.id)
+    ? `<div class="media-frame" data-s><video data-src="${A(`video/art-${l.id}.mp4`)}" poster="${A(`media/art-${l.id}.webp`)}" muted loop playsinline preload="none" aria-label="${esc(l.name)}’s Legend Art in a match"></video></div>` : ''
+  const line = (name, input, cls = '') => `<li class="${cls}"><b>${name}</b><kbd>${input}</kbd></li>`
+  return row('In the ring', `${clip}
+    <ul class="movelist" data-s>${line(`${m.art[0]}<small>Legend Art · full meter</small>`, m.art[1], 'is-art')}${[...byName].map(([n, inputs]) => line(n, inputs.join(' &nbsp; '))).join('')}</ul>
+    <p class="fineprint" data-s>Inputs assume you face right. T is the trait button and H is Heavy. The game’s own move list and Basic Training have the full detail.</p>
+    ${stage ? `<div data-s class="mt-8">${stageCard(stage)}</div>` : ''}`)
+}
+
 function legendPage(l, i) {
   const s = stories[l.id]
   const prev = legends[(i + legends.length - 1) % legends.length], next = legends[(i + 1) % legends.length]
@@ -94,6 +110,7 @@ function legendPage(l, i) {
       <dl class="facts" data-facts>${s.facts.map(([k, v]) => `<div data-f><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
       <div data-story>
+        ${ring(l)}
         ${s.sections.map((sec) => row(sec.h, sec.p.map(para).join(''))).join('')}
         ${row(s.remembered.h, s.remembered.p.map(para).join(''))}
 

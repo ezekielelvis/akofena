@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { motionOn, EASE } from './motion.js'
 import { mountBelt } from './belt.js'
 import { mountLegends } from './legends3d.js'
+import { mountMedia } from './media.js'
 
 gsap.registerPlugin(ScrollTrigger)
 if (import.meta.env.DEV) window.__st = ScrollTrigger // dev-only: lets us scrub scenes deterministically
@@ -16,6 +17,7 @@ export function mountPage(root) {
   let stopPhysics = null
   let stopLegends = null
   let stopGate = null
+  const stopMedia = mountMedia(root)
 
   const ctx = gsap.context(() => {
     initForm(root)
@@ -34,7 +36,9 @@ export function mountPage(root) {
     // Reveals: one batched trigger, short stagger
     ScrollTrigger.batch($('[data-reveal]'), {
       start: 'top 90%', once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.06, overwrite: true }),
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.06, overwrite: true,
+        // Hand each element back to CSS when it has arrived, so hover styles work again.
+        onComplete: () => { els.forEach((el) => el.classList.add('is-revealed')); gsap.set(els, { clearProps: 'transform,translate,rotate,scale,opacity' }) } }),
     })
 
     // Hairlines draw in from the left
@@ -289,7 +293,7 @@ export function mountPage(root) {
           .to($('[data-hero-in]'), { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, '-=0.8')
       })
     },
-    destroy() { stopPhysics?.(); stopLegends?.(); stopGate?.(); ctx.revert() },
+    destroy() { stopPhysics?.(); stopLegends?.(); stopGate?.(); stopMedia(); ctx.revert(); document.documentElement.removeAttribute('data-dark') },
   }
 }
 

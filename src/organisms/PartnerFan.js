@@ -1,4 +1,3 @@
-import { Label } from '../atoms/Label.js'
 import { Arrow } from '../atoms/Arrow.js'
 
 // Organism: the legends. Two layouts for the same four cards (portraits and Legend Arts from the game):
@@ -18,9 +17,8 @@ const body = (c) => `<p class="fan-serif fan-figure">${c.figure}</p><div class="
 export const PartnerFan = () => `
   <section id="fan" class="pad-x relative z-10 flex flex-col items-center justify-start overflow-hidden bg-paper py-20 text-center lg:h-screen lg:min-h-screen lg:py-0 lg:pt-[14vh]">
     <div data-fan-head class="relative z-0 will-change-[filter]">
-      ${Label('The roster · 19 legends', { cls: 'text-muted' })}
-      <h2 class="t-hero mt-6" aria-label="Choose your legend">
-        <span class="block"><em>choose</em> your legend,</span><span class="block"><em>then</em> call on them</span>
+      <h2 class="t-hero" aria-label="Choose your legend, then call on them">
+        <span class="block">choose your legend,</span><span class="block">then call on them</span>
       </h2>
     </div>
 

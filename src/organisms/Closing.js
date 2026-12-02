@@ -1,4 +1,3 @@
-import { Label } from '../atoms/Label.js'
 import { Shape } from '../atoms/Shape.js'
 import { Arrow } from '../atoms/Arrow.js'
 import { PLAY_URL } from '../data/content.js'
@@ -15,9 +14,8 @@ export const Closing = () => `
     ${mv(Shape('adinkrahene', { cls: '-right-[4vw] bottom-[4vh] w-[24vw] max-w-[360px]', color: fig, scroll: false }), '-22,0,0')}
     ${mv(Shape('akoma', { cls: '-left-[3vw] bottom-[6vh] w-[17vw] max-w-[250px]', color: fig, scroll: false }), '28,0,0')}
     <div class="relative w-full max-w-[1100px]">
-      ${Label('The arena is open', { cls: 'text-muted' })}
-      <h2 class="t-hero mt-6" style="font-size:clamp(2.1rem,5vw,4.5rem)" aria-label="Free in your browser, right now">
-        <span class="block overflow-hidden pb-[0.1em]"><span data-close-line class="block"><em>free in</em> your browser,</span></span>
+      <h2 class="t-hero" style="font-size:clamp(2.1rem,5vw,4.5rem)" aria-label="Free in your browser, right now">
+        <span class="block overflow-hidden pb-[0.1em]"><span data-close-line class="block">free in your browser,</span></span>
         <span class="block overflow-hidden pb-[0.1em]"><span data-close-line class="block">right now</span></span>
       </h2>
       <a href="${PLAY_URL}" data-cursor="Play" class="btn-outline t-label mt-10 inline-flex"><span>Play now</span>${Arrow()}</a>

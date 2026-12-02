@@ -9,10 +9,11 @@ import { Manifesto } from '../organisms/Manifesto.js'
 import { Gateway } from '../organisms/Gateway.js'
 import { PartnerFan } from '../organisms/PartnerFan.js'
 import { Marquee } from '../organisms/Marquee.js'
+import { LegendArts, HomeGrounds, Stats, TrailerDialog } from '../organisms/Arena.js'
 import { Closing } from '../organisms/Closing.js'
 
 // Page: organisms composed in order. Everything after the hero sits above it (z-10) so panels rise over it.
 export const HomePage = {
   path: '/', theme: routeTheme.home, title: 'AKOFENA: Blades of the Ancestors | Free African Legends Fighting Game', curtain: 'Blades of the Ancestors',
-  render: () => `${Hero()}<div class="relative z-10">${WeAre()}${Manifesto()}<div aria-hidden="true" class="h-[24svh] bg-paper lg:h-[130vh]"></div>${PartnerFan()}${Marquee()}${Gateway()}${Closing()}</div>`,
+  render: () => `${Hero()}<div class="relative z-10">${WeAre()}${Manifesto()}<div aria-hidden="true" class="h-[24svh] bg-paper lg:h-[130vh]"></div>${Stats()}${PartnerFan()}${Marquee()}${LegendArts()}${HomeGrounds()}${Gateway()}${Closing()}</div>${TrailerDialog()}`,
 }

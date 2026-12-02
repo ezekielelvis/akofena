@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { EASE } from './motion.js'
 
-// The curtain: a frosted panel with huge type that wipes up over the page, SVZ-style.
+// First load: a curtain with huge type that lifts off the page. Page-to-page changes use the View Transitions API.
 const q = (s) => document.querySelector(s)
 
 function setTitle(text) {
@@ -27,31 +27,19 @@ export function intro(onLift, theme) {
   })
 }
 
-// Leaving a page: panel rises from below while the old page shrinks, dims and drifts up.
-export function leave(title, pageEl, theme) {
-  return new Promise((resolve) => {
-    paint(theme)
-    const c = q('#curtain')
-    c.style.visibility = 'visible'; c.style.pointerEvents = 'all'
-    setTitle(title)
-    gsap.set('#curtain-panel', { yPercent: 100 })
-    gsap.set('[data-ct]', { yPercent: 140 })
-    gsap.timeline({ onComplete: resolve })
-      .to('#curtain-panel', { yPercent: 0, duration: 1, ease: EASE })
-      .to(pageEl, { scale: 0.94, opacity: 0.45, y: -80, duration: 1, ease: EASE }, 0)
-      .to('[data-ct]', { yPercent: 0, duration: 0.8, ease: EASE, stagger: 0.07 }, '-=0.35')
-  })
-}
-
-// Arriving: type drops away, panel lifts off the top and the new page settles up into place.
-export function reveal(pageEl, onLift) {
-  return new Promise((resolve) => {
-    gsap.set(pageEl, { clearProps: 'all' })
-    gsap.set(pageEl, { y: 140 })
-    gsap.timeline({ onComplete: () => { gsap.set(pageEl, { clearProps: 'all' }); hide(); resolve() } })
-      .to('[data-ct]', { yPercent: -115, duration: 0.55, ease: EASE, stagger: 0.05 }, '+=0.25')
-      .to('#curtain-panel', { yPercent: -100, duration: 1, ease: EASE }, '-=0.15')
-      .to(pageEl, { y: 0, duration: 1, ease: EASE }, '<')
-      .add(onLift, '-=0.7')
-  })
+// Page change. The browser snapshots the old page, `update` swaps the DOM, and CSS (motion layer in main.css) animates
+// between the two. Nothing transforms #page itself, so pinned sections and fixed elements inside it are never disturbed.
+// `onShow` runs as the new page starts to appear.
+export async function transition(update, onShow, { back = false, animate = true } = {}) {
+  if (!animate || !document.startViewTransition) {
+    update(); onShow()
+    if (animate) document.getElementById('page').animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' })
+    return
+  }
+  document.documentElement.dataset.nav = back ? 'back' : 'forward'
+  const vt = document.startViewTransition(update)
+  await vt.updateCallbackDone
+  await vt.ready.catch(() => {}) // rejects when the browser skips the animation (hidden tab); the page is swapped anyway
+  onShow()
+  await vt.finished
 }
