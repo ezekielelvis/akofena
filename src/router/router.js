@@ -8,7 +8,7 @@ import { LegendsPage, legendPages } from '../pages/legendPages.js'
 import { GamePage } from '../pages/GamePage.js'
 import { StagesPage } from '../pages/StagesPage.js'
 import { mountPage } from '../animations/scenes.js'
-import { intro, transition } from '../animations/transition.js'
+import { transition } from '../animations/transition.js'
 import { scrollToTarget } from '../animations/smooth.js'
 import { motionOn } from '../animations/motion.js'
 
@@ -34,6 +34,7 @@ function swap(route) {
   mounted?.destroy()
   current = route
   applyTheme(route)
+  document.documentElement.dataset.route = route.path
   pageEl().innerHTML = route.render()
   document.title = route.title
   mounted = mountPage(pageEl())
@@ -74,8 +75,7 @@ export async function startRouter() {
   swap(match(appPath(location.pathname)))
   const hash = location.hash
   const lift = () => { mounted.enter(); settle(hash) }
-  if (motionOn()) await intro(lift, current.theme)
-  else { document.getElementById('curtain').style.display = 'none'; lift() }
+  lift()
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
 
   document.addEventListener('click', (e) => {

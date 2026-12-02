@@ -11,7 +11,7 @@ export const Header = () => `
     <a href="/" aria-label="AKOFENA home" class="justify-self-start">${Logo({ collapse: true })}</a>
     <nav data-nav-cols class="hidden grid-flow-col gap-80 lg:grid" aria-label="Primary">${navGroups.map((g) => NavGroup(g)).join('')}</nav>
     <div class="justify-self-end">
-      <span class="hidden lg:inline-block">${OutlineButton({ label: 'Play now', href: PLAY_URL })}</span>
+      <span data-header-play class="hidden lg:inline-block">${OutlineButton({ label: 'Play now', href: PLAY_URL })}</span>
       <span class="lg:hidden">${OutlineButton({ label: 'Menu', id: 'menu-btn' })}</span>
     </div>
   </header>

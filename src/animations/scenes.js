@@ -172,6 +172,11 @@ export function mountPage(root) {
         .to(weare, { backgroundColor: '#080808', duration: 0.5, ease: 'power1.in' }, 0.45)
         .to(weare.querySelector('[data-weare-bg]'), { opacity: 0, duration: 0.5, ease: 'power1.in' }, 0.45)
         .to({}, { duration: 0.12 })
+      // The hero is sticky behind the whole page, so any see-through gap further down would show it. Once the sheet has
+      // gone fully dark it is switched off, and comes back on the way up.
+      const hero = root.querySelector('#top')
+      const cover = (self) => { hero.style.visibility = self.scroll() >= self.start ? 'hidden' : '' }
+      ScrollTrigger.create({ start: () => tl.scrollTrigger.end - 2, end: 'max', invalidateOnRefresh: true, onToggle: cover, onUpdate: cover, onRefresh: cover })
     }
 
     // Home: pinned manifesto, rebuilt from how SVZ does it.
@@ -263,6 +268,34 @@ export function mountPage(root) {
         .to(rows, { opacity: 0.12, duration: 0.6 }, 1.9)
         .fromTo(out, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.1)
       tl.to({}, { duration: 0.4 })
+    }
+
+    // Home: hand-offs between the lower full screens, so each one answers the one before it. All tied to scroll, no extra
+    // pins. They move wrappers only, never the elements that CSS or the pinned timelines already animate.
+    const pass = (trigger, start, end) => ({ trigger, start, end, scrub: true, invalidateOnRefresh: true })
+    const stats = root.querySelector('#stats')
+    if (stats) // numbers → legends: the figures hang back, shrink and dim as the screen leaves
+      gsap.to(stats.children, { y: () => innerHeight * 0.28, scale: 0.9, opacity: 0.15, ease: 'none',
+        scrollTrigger: pass(stats, 'bottom bottom', 'bottom top') })
+    if (marq) // legends → marquee: the two rows sweep in from opposite sides and lock as the screen fills
+      gsap.fromTo(marq.querySelectorAll('[data-marq-row]'), { x: (i) => innerWidth * (i ? -0.35 : 0.35) },
+        { x: 0, ease: 'power2.out', scrollTrigger: pass(marq, 'top bottom', 'top top') })
+    const arts = root.querySelector('#arts')
+    if (arts) { // marquee → Legend Arts: the title rises first, then the stage grows to full size
+      gsap.fromTo(arts.querySelector('h2'), { y: 90, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out',
+        scrollTrigger: pass(arts, 'top 90%', 'top 30%') })
+      gsap.fromTo(arts.querySelectorAll('.car-track, .car-controls'), { y: () => innerHeight * 0.12, scale: 0.86 },
+        { y: 0, scale: 1, ease: 'power2.out', scrollTrigger: pass(arts, 'top bottom', 'top top') })
+    }
+    const grounds = root.querySelector('#places')
+    if (grounds) {
+      // Legend Arts → home stages: a framed window that opens out to the full screen
+      // (the pictures are clipped, not the section: its black must keep covering the sticky hero behind the page)
+      gsap.fromTo(grounds.querySelectorAll('.pl-slide'), { clipPath: 'inset(14% 10% 0% 10% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+        scrollTrigger: pass(grounds, 'top bottom', 'top top') })
+      // home stages → page links: the picture lags behind while the next screen slides up
+      gsap.fromTo(grounds.querySelectorAll('.pl-slide'), { y: 0 }, { y: () => grounds.offsetHeight * 0.35, ease: 'none',
+        scrollTrigger: pass(grounds, 'bottom bottom', 'bottom top') })
     }
 
     // Home: closing hero. Headline lines rise in as it arrives; the figures travel while it passes.

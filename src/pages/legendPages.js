@@ -1,7 +1,5 @@
 import { routeTheme, PLAY_URL } from '../data/content.js'
 import { legends } from '../data/legends.js'
-import { moves, stages } from '../data/game.js'
-import { stageCard } from '../organisms/Arena.js'
 import { stories } from '../data/stories/index.js'
 import { PageHero, Rise } from '../organisms/PageHero.js'
 import { Label } from '../atoms/Label.js'
@@ -75,20 +73,6 @@ const row = (heading, body) => `
     <div class="sbody">${body}</div>
   </section>`
 
-// In the ring: the Legend Art, the home stage and the move list, from the game's own data.
-const ring = (l) => {
-  const m = moves[l.id], stage = stages.find((s) => s.home.includes(l.id))
-  const byName = new Map() // the same move can answer to several inputs
-  m.specials.forEach(([name, input]) => byName.set(name, [...(byName.get(name) ?? []), input]))
-  const clip = ['shango', 'amina', 'yennenga', 'ananse', 'tohazie', 'agorkoli'].includes(l.id)
-    ? `<div class="media-frame" data-s><video data-src="${A(`video/art-${l.id}.mp4`)}" poster="${A(`media/art-${l.id}.webp`)}" muted loop playsinline preload="none" aria-label="${esc(l.name)}’s Legend Art in a match"></video></div>` : ''
-  const line = (name, input, cls = '') => `<li class="${cls}"><b>${name}</b><kbd>${input}</kbd></li>`
-  return row('In the ring', `${clip}
-    <ul class="movelist" data-s>${line(`${m.art[0]}<small>Legend Art · full meter</small>`, m.art[1], 'is-art')}${[...byName].map(([n, inputs]) => line(n, inputs.join(' &nbsp; '))).join('')}</ul>
-    <p class="fineprint" data-s>Inputs assume you face right. T is the trait button and H is Heavy. The game’s own move list and Basic Training have the full detail.</p>
-    ${stage ? `<div data-s class="mt-8">${stageCard(stage)}</div>` : ''}`)
-}
-
 function legendPage(l, i) {
   const s = stories[l.id]
   const prev = legends[(i + legends.length - 1) % legends.length], next = legends[(i + 1) % legends.length]
@@ -110,7 +94,6 @@ function legendPage(l, i) {
       <dl class="facts" data-facts>${s.facts.map(([k, v]) => `<div data-f><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 
       <div data-story>
-        ${ring(l)}
         ${s.sections.map((sec) => row(sec.h, sec.p.map(para).join(''))).join('')}
         ${row(s.remembered.h, s.remembered.p.map(para).join(''))}
 

@@ -8,7 +8,7 @@ const fig = 'var(--color-fig)'
 const mv = (html, m) => html.replace('<div ', `<div data-cmove="${m}" `)
 
 export const Closing = () => `
-  <section id="closing" class="pad-x relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-paper py-112 text-center">
+  <section id="closing" class="pad-x relative flex min-h-[78svh] flex-col items-center justify-center overflow-hidden bg-paper py-112 text-center">
     ${mv(Shape('nkyinkyim', { cls: 'left-[8vw] -top-[2vh] w-[22vw] max-w-[320px]', color: fig, scroll: false }), '26,0,0')}
     ${mv(Shape('duafe', { cls: 'right-[8vw] top-[14vh] w-[16vw] max-w-[240px]', color: fig, scroll: false }), '-30,0,0')}
     ${mv(Shape('adinkrahene', { cls: '-right-[4vw] bottom-[4vh] w-[24vw] max-w-[360px]', color: fig, scroll: false }), '-22,0,0')}

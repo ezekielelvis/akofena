@@ -189,27 +189,28 @@
   /* One legend's page: a full-width read. Hairlines and type do the work; no boxes. */
   .read-progress { position: fixed; inset: 0 0 auto 0; z-index: 45; height: 2px; background: var(--page); transform: scaleX(0); transform-origin: left; pointer-events: none; }
   .story { padding-block: clamp(24px, 4vw, 56px) clamp(64px, 9vw, 128px); }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 22px clamp(20px, 3vw, 48px); padding-block: 28px; }
+  .facts { max-width: 1240px; margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 22px clamp(20px, 3vw, 48px); padding-block: 28px; }
   .facts dt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
   .facts dd { margin-top: 6px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
 
-  .ssec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 112px); padding-block: clamp(40px, 6vw, 96px) clamp(8px, 1vw, 16px); }
-  .ssec h2 { align-self: start; position: sticky; top: 110px; font-size: clamp(30px, 3.6vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
-  .sbody { max-width: 64ch; padding-bottom: clamp(24px, 4vw, 56px); }
-  .sbody p { font-size: clamp(17px, 1.25vw, 20px); line-height: 1.7; color: rgba(243,239,239,0.84); text-wrap: pretty; hanging-punctuation: first; }
-  .sbody p + p { margin-top: 1.15em; }
+  /* Reading layout: one centred column, heavy white headings, large evenly spaced text. */
+  .ssec { max-width: 1240px; margin-inline: auto; padding-block: clamp(56px, 8vw, 112px) 0; }
+  .ssec h2 { margin-bottom: 32px; font-size: clamp(40px, 6vw, 76px); line-height: 1.08; text-transform: uppercase; color: var(--color-ink); text-wrap: balance; }
+  .sbody p { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.75; color: rgba(243,239,239,0.72); text-wrap: pretty; hanging-punctuation: first; }
+  .sbody p + p { margin-top: 1.4em; }
+  .sbody b { font-weight: 600; color: var(--color-ink); }
   .sbody .fineprint { margin-top: 2em; font-size: 14px; line-height: 1.55; color: var(--color-muted); }
 
   .plain { list-style: none; display: grid; }
-  .plain li { padding-block: 10px; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; color: rgba(243,239,239,0.84); text-wrap: pretty; }
-  .plain.books li { font-family: var(--font-editorialnew); font-style: italic; font-size: clamp(18px, 1.4vw, 21px); }
+  .plain li { padding-block: 10px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.7; color: rgba(243,239,239,0.72); text-wrap: pretty; }
+  .plain.books li { font-family: var(--font-editorialnew); font-style: italic; font-size: clamp(19px, 1.6vw, 23px); }
   .dates { list-style: none; font-variant-numeric: tabular-nums; }
   .dates li { display: grid; grid-template-columns: minmax(110px, 0.34fr) 1fr; gap: 20px; padding-block: 10px; }
-  .dates b { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--page); }
-  .dates span { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; color: rgba(243,239,239,0.84); text-wrap: pretty; }
+  .dates b { font-size: 17px; font-weight: 500; letter-spacing: 0.02em; color: var(--page); }
+  .dates span { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.7; color: rgba(243,239,239,0.72); text-wrap: pretty; }
 
 
-  .pager { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: clamp(48px, 7vw, 112px); }
+  .pager { max-width: 1240px; margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: 0; margin-top: clamp(48px, 7vw, 112px); }
   @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr 1fr; } }
   .pager a { display: grid; gap: 4px; padding: 28px 0; transition: transform 200ms var(--ease-out), color 200ms ease; }
   .pager .t-caption { color: var(--color-muted); }
@@ -219,14 +220,9 @@
   .pager a:active { transform: scale(0.98); }
   @media (hover: hover) and (pointer: fine) { .pager a:hover { color: var(--page); } }
 
-  @media (max-width: 860px) {
-    .ssec { grid-template-columns: 1fr; gap: 16px; }
-    .ssec h2 { position: static; }
-  }
 
 
   /* The game page */
-  .sbody:has(.gshot) { max-width: 72ch; }
   .gshot { margin-bottom: 24px; }
   .gshot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
   .gfigs { display: grid; gap: 28px 20px; margin-top: 28px; }
@@ -300,13 +296,13 @@
   .num-big b i { font-size: 0.55em; vertical-align: 0.55em; margin-left: 0.04em; }
 
   /* Legend Art carousel: one slide almost fills the width, an arrow on each side, dots underneath. */
-  .arts { position: relative; z-index: 10; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 100svh; padding-block: 56px 14px; background: var(--color-paper); text-align: center; }
+  .arts { position: relative; z-index: 10; display: flex; flex-direction: column; justify-content: center; gap: 28px; min-height: 100svh; padding-block: 88px 40px; background: var(--color-paper); text-align: center; }
   .car-track { --w: calc(100% - clamp(24px, 4vw, 64px)); position: relative; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: calc(clamp(24px, 4vw, 64px) / 2); scrollbar-width: none; }
   .car-track::-webkit-scrollbar { display: none; }
   .car-slide { position: relative; flex: none; width: var(--w); scroll-snap-align: center; opacity: 0.35; scale: 0.94; transition: opacity 500ms var(--ease-out), scale 500ms var(--ease-out); }
   .car-slide.on { opacity: 1; scale: 1; }
   .car-slide video, .media-frame video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: var(--color-panel); }
-  .car-slide video { aspect-ratio: auto; height: calc(100svh - 170px); min-height: 360px; }
+  .car-slide video { aspect-ratio: auto; height: calc(100svh - 270px); min-height: 360px; }
   .car-slide span { display: block; position: absolute; inset: auto 0 0 0; padding: 64px 28px 22px; border-radius: 0 0 18px 18px; text-align: left; font-size: 15px; color: var(--color-ink); background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); }
   .car-slide b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.15; text-transform: uppercase; color: var(--color-ink); }
   .car-controls { display: flex; align-items: center; justify-content: center; gap: 24px; height: 10px; }
@@ -319,7 +315,7 @@
   .car-dots i { width: 7px; height: 7px; border-radius: 9999px; background: var(--color-line-strong); transition: width 250ms var(--ease-out), background 250ms; }
   .car-dots i.on { width: 24px; background: var(--page); }
   @media (max-width: 700px) {
-    .car-slide video { height: 72svh; }
+    .car-slide video { height: 64svh; }
     .car-controls button { width: 44px; height: 44px; font-size: 18px; }
   }
   .stage-card figcaption { display: grid; gap: 2px; padding-top: 12px; font-size: 14px; color: var(--color-muted); }
@@ -385,3 +381,6 @@
 @keyframes page-recede { to { transform: translateY(-6vh) scale(0.95); opacity: 0.3; } }
 @keyframes page-drop { from { clip-path: inset(0 0 0 0 round 0); } to { clip-path: inset(100% 0 0 0 round 24px); transform: translateY(6vh); } }
 @keyframes page-return { from { transform: translateY(-6vh) scale(0.95); opacity: 0.3; } }
+
+/* Home: the hero has its own Play now button, so the header's is left out. */
+html[data-route="/"] [data-header-play] { display: none; }
