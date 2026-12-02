@@ -2,7 +2,7 @@
 // sheet rises over it, and its top edge already peeks at the fold on load.
 export const Hero = () => `
   <section id="top" class="pad-x relative z-0 flex min-h-[calc(100svh-16px)] flex-col items-start justify-end overflow-hidden bg-paper pb-[8vh] pt-[120px] [@media(min-width:1024px)_and_(min-height:600px)]:sticky [@media(min-width:1024px)_and_(min-height:600px)]:top-0">
-    <video class="pointer-events-none absolute inset-0 size-full object-cover" src="${import.meta.env.BASE_URL}akofena/video/${innerWidth >= 900 && innerWidth * devicePixelRatio >= 1400 ? 'hero-1080' : 'hero'}.mp4" poster="${import.meta.env.BASE_URL}akofena/media/hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video class="pointer-events-none absolute inset-0 size-full object-cover" src="${import.meta.env.BASE_URL}akofena/video/${innerWidth >= 900 && innerWidth * devicePixelRatio >= 1400 ? 'hero-1080' : 'hero'}.mp4" poster="${import.meta.env.BASE_URL}akofena/media/${innerWidth >= 900 ? 'hero-poster' : 'hero-poster-720'}.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,8,0.85),rgba(8,8,8,0.15)_55%,rgba(8,8,8,0.55))]" aria-hidden="true"></div>
     <h1 class="relative">
       <img data-hero-in src="${import.meta.env.BASE_URL}akofena/media/akofena-logo.png" alt="AKOFENA: Blades of the Ancestors" width="760" height="189" class="w-[clamp(240px,32vw,520px)] drop-shadow-[0_8px_30px_rgba(0,0,0,0.6)]" />

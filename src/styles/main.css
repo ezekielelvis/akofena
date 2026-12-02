@@ -281,6 +281,8 @@
   .foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; color: var(--color-muted); }
   .foot-links p { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .foot-links a { text-decoration: underline; text-underline-offset: 4px; }
+  /* touch screens: roomier targets for the small footer links */
+  @media (pointer: coarse) { .foot-links a { padding-block: 10px; } .foot-links p { align-items: center; } }
 
   /* Hero pitch, trailer button and the stats row */
   .hero-head { font-family: var(--font-display); font-size: clamp(30px, 4vw, 56px); line-height: 1.08; text-transform: uppercase; text-wrap: balance; }
