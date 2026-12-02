@@ -7,7 +7,7 @@ export function initCursor() {
   if (!window.matchMedia('(pointer: fine)').matches) return
   dot.classList.remove('hidden')
   const label = document.createElement('span')
-  label.className = 'cursor-label'
+  label.className = 'absolute left-1/2 top-1/2 origin-left whitespace-nowrap pointer-events-none py-[4px] px-[10px] rounded-full bg-ink text-paper text-[12px] tracking-[.08em] uppercase opacity-0 [&.on]:opacity-100 [.invert_&]:opacity-0! [transition:opacity_250ms_cubic-bezier(.65,.01,.05,.99)]'
   dot.append(label)
 
   gsap.set(dot, { xPercent: -50, yPercent: -50, opacity: 0 })

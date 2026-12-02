@@ -3,10 +3,11 @@ import { ListRow } from '../molecules/ListRow.js'
 import { HairlineLink } from '../atoms/HairlineLink.js'
 import { Label } from '../atoms/Label.js'
 import { team } from '../data/content.js'
+import { padX, section } from '../styles/ui.js'
 
 // Organism: leadership as an editorial index (no portraits supplied, so type carries it).
 export const Team = () => `
-  <section id="team" class="pad-x section bg-paper">
+  <section id="team" class="${padX} ${section} bg-paper">
     ${SectionHeader({ label: 'The team', title: 'Industry expertise, *entrepreneurial* drive' })}
     <ul class="mt-80 border-b border-line">${team.map((m, i) => ListRow({
       index: `0${i + 1}`, title: m.name, text: m.role,

@@ -69,4 +69,6 @@
   --color-gold: #b89018;
   --color-leaf: #4c9c38;
   --color-navy: #283c60;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }

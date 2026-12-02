@@ -20,7 +20,7 @@ const shapes = {
 
 export const Shape = (kind, { cls = '', color = 'var(--color-magenta)', opacity = 1, depth = 0, scroll = true, drift = false, move = '' } = {}) => {
   const { vb, d } = shapes[kind]
-  return `<div ${scroll ? 'data-parallax' : ''} ${depth ? `data-depth="${depth}"` : ''} ${move ? `data-move="${move}"` : ''} class="fig pointer-events-none absolute select-none ${cls}">
+  return `<div ${scroll ? 'data-parallax' : ''} ${depth ? `data-depth="${depth}"` : ''} ${move ? `data-move="${move}"` : ''} class="fig will-change-transform pointer-events-none absolute select-none ${cls}">
     <svg ${drift ? 'data-drift' : ''} aria-hidden="true" viewBox="${vb}" fill="${color}" fill-opacity="${opacity}" style="color:${color}" class="block size-full">${d}</svg></div>`
 }
 
