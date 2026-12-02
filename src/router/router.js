@@ -7,6 +7,7 @@ import { ContactPage } from '../pages/ContactPage.js'
 import { LegendsPage, legendPages } from '../pages/legendPages.js'
 import { GamePage } from '../pages/GamePage.js'
 import { StagesPage } from '../pages/StagesPage.js'
+import { legalPages } from '../pages/legalPages.js'
 import { mountPage } from '../animations/scenes.js'
 import { transition } from '../animations/transition.js'
 import { scrollToTarget } from '../animations/smooth.js'
@@ -17,7 +18,7 @@ import { motionOn } from '../animations/motion.js'
 // and history entries are written with it put back.
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const appPath = (p) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) : p) || '/'
-const routes = [HomePage, GamePage, StagesPage, LegendsPage, ...legendPages, TechnologyPage, AiAdvisoryPage, CompanyPage, ContactPage]
+const routes = [HomePage, GamePage, StagesPage, LegendsPage, ...legendPages, TechnologyPage, AiAdvisoryPage, CompanyPage, ContactPage, ...legalPages]
 const match = (path) => routes.find((r) => r.path === (path.replace(/\/+$/, '') || '/')) ?? HomePage
 const pageEl = () => document.getElementById('page')
 

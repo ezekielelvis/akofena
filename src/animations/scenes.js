@@ -6,6 +6,9 @@ import { mountLegends } from './legends3d.js'
 import { mountMedia } from './media.js'
 
 gsap.registerPlugin(ScrollTrigger)
+// Phones resize the viewport when the address bar slides back in (which happens on scrolling up). Without this, that
+// refreshes every trigger mid-scroll and the pinned screens jump.
+ScrollTrigger.config({ ignoreMobileResize: true })
 if (import.meta.env.DEV) window.__st = ScrollTrigger // dev-only: lets us scrub scenes deterministically
 const OUT = EASE
 
@@ -165,12 +168,13 @@ export function mountPage(root) {
         return { x, y, scale: Math.min(110, (farthest / (fs * 0.075)) * 0.85) }
       }
       gsap.set(zoomMark, { willChange: 'transform' })
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: weare, start: 'top top', end: '+=140%', pin: true, scrub: true, invalidateOnRefresh: true,
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: weare, start: 'top top', end: '+=140%', pin: true, anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
         onRefresh: () => { const g = geometry(); gsap.set(zoomMark, { transformOrigin: `${g.x}px ${g.y}px` }) },
         onUpdate: (self) => setDark(self.progress > 0.62) } })
-      tl.to(zoomMark, { scale: () => geometry().scale, duration: 1, ease: 'power3.in' }, 0)
-        .to(weare, { backgroundColor: '#080808', duration: 0.5, ease: 'power1.in' }, 0.45)
-        .to(weare.querySelector('[data-weare-bg]'), { opacity: 0, duration: 0.5, ease: 'power1.in' }, 0.45)
+      // Both ends are stated (fromTo), so a refresh part-way through can never record a mid-zoom value as the start.
+      tl.fromTo(zoomMark, { scale: 1 }, { scale: () => geometry().scale, duration: 1, ease: 'power3.in' }, 0)
+        .fromTo(weare, { backgroundColor: 'rgba(8,8,8,0)' }, { backgroundColor: 'rgba(8,8,8,1)', duration: 0.5, ease: 'power1.in' }, 0.45)
+        .fromTo(weare.querySelector('[data-weare-bg]'), { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power1.in' }, 0.45)
         .to({}, { duration: 0.12 })
       // The hero is sticky behind the whole page, so any see-through gap further down would show it. Once the sheet has
       // gone fully dark it is switched off, and comes back on the way up.
@@ -203,8 +207,8 @@ export function mountPage(root) {
           ? s.width / 2 - (k.left - s.left + k.width / 2) + cur
           : s.height * 0.44 + (i - (kws.length - 1) / 2) * 76 - (k.top - s.top + k.height / 2) + cur
       }
-      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=170%', pin: true, pinSpacing: false, scrub: true, invalidateOnRefresh: true,
-        onEnter: () => setDark(true), onLeave: () => setDark(false), onEnterBack: () => setDark(true) } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=170%', pin: true, pinSpacing: false, anticipatePin: 1, scrub: true, invalidateOnRefresh: true,
+        onEnter: () => setDark(true), onLeave: () => setDark(false), onEnterBack: () => setDark(true), onLeaveBack: () => setDark(weare?.getBoundingClientRect().top <= 0) } })
       tl.fromTo(plain, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.5, stagger: 0.02, immediateRender: false })
         // Zoom in (from the recording): the keywords leave the paragraph and swell into a big centred stack, the top
         // word first, each following a beat behind, so the stack is still growing at the bottom while the top is done.
