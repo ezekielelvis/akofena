@@ -343,7 +343,7 @@ function splitWords(el) {
       n.textContent.split(/(\s+)/).forEach((t) => {
         if (!t) return
         if (/^\s+$/.test(t)) return frag.append(' ')
-        const s = document.createElement('span'); s.className = 'sw'; s.setAttribute('aria-hidden', 'true'); s.textContent = t; frag.append(s)
+        const s = document.createElement('span'); s.className = 'sw inline-block'; s.setAttribute('aria-hidden', 'true'); s.textContent = t; frag.append(s)
       })
       n.replaceWith(frag)
     } else if (n.nodeType === 1) walk(n)
@@ -359,9 +359,9 @@ function buildOdometer(el) {
   const cols = []
   for (const ch of text) {
     if (/\d/.test(ch)) {
-      const col = document.createElement('span'); col.className = 'odo-col'; col.setAttribute('aria-hidden', 'true')
-      const strip = document.createElement('span'); strip.className = 'odo-strip'
-      strip.innerHTML = Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join('')
+      const col = document.createElement('span'); col.className = 'inline-block h-[1em] overflow-hidden'; col.setAttribute('aria-hidden', 'true')
+      const strip = document.createElement('span'); strip.className = 'block will-change-transform'
+      strip.innerHTML = Array.from({ length: 20 }, (_, i) => `<span class="block h-[1em]">${i % 10}</span>`).join('')
       col.append(strip); el.append(col); cols.push({ strip, d: Number(ch) })
     } else {
       const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); el.append(s)

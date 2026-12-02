@@ -1,4 +1,4 @@
-// Page change. The browser snapshots the old page, `update` swaps the DOM, and CSS (motion layer in main.css) animates
+// Page change. The browser snapshots the old page, `update` swaps the DOM, and CSS (motion layer in styles/main.css) animates
 // between the two. Nothing transforms #page itself, so pinned sections and fixed elements inside it are never disturbed.
 // `onShow` runs as the new page starts to appear.
 export async function transition(update, onShow, { back = false, animate = true } = {}) {
